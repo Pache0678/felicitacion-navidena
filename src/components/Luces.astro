@@ -1,0 +1,57 @@
+---
+const { cantidad = 20 } = Astro.props;
+const colores = ["#e8453c", "#f0b429", "#4cc38a", "#5ab0ff"];
+
+const luces = Array.from({ length: cantidad }, (_, i) => ({
+  color: colores[i % colores.length],
+  retraso: ((i * 0.37) % 2).toFixed(2),
+}));
+---
+<div class="luces" aria-hidden="true">
+  {luces.map((l) => (
+    <span class="luz" style={`--c:${l.color};--d:${l.retraso}s`}></span>
+  ))}
+</div>
+
+<style>
+  .luces {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .luces::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #0a241c;
+  }
+  .luz {
+    width: 12px;
+    height: 20px;
+    margin-top: 3px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: var(--c);
+    box-shadow: 0 0 12px 4px var(--c);
+    animation: brillo 2s ease-in-out infinite;
+    animation-delay: calc(var(--d) * -1);
+  }
+  .luz:nth-child(even) { margin-top: 12px; }
+
+  @keyframes brillo {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .luz { animation: none; }
+  }
+</style>

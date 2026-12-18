@@ -1,0 +1,23 @@
+---
+const { titulo, subtitulo } = Astro.props;
+---
+<header>
+  <h1>{titulo}</h1>
+  <p>{subtitulo}</p>
+</header>
+
+<style>
+  header {
+    text-align: center;
+    padding: 4rem 1.5rem 0;  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 10vw, 4.5rem);
+    color: var(--crema);
+  }
+  p {
+    margin: 0.5rem 0 0;
+    font-size: 1.2rem;
+    color: var(--oro);
+  }
+</style>

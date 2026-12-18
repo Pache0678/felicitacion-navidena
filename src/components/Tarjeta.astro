@@ -1,0 +1,24 @@
+---
+const { destinatario, mensaje, remitente } = Astro.props;
+---
+<article>
+  <h2>Querido/a {destinatario}:</h2>
+  <p class="mensaje">{mensaje}</p>
+  <p class="firma">Un abrazo, {remitente}</p>
+</article>
+
+<style>
+  article {
+    max-width: 480px;
+    width: 100%;
+    background: var(--crema);
+    color: var(--tinta);
+    padding: 2rem;
+    border-radius: 12px;
+    border-top: 8px solid var(--rojo);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  }
+  h2 { margin: 0 0 1rem; font-size: 1.6rem; }
+  .mensaje { margin: 0 0 1.5rem; font-size: 1.1rem; }
+  .firma { margin: 0; font-weight: 700; color: var(--rojo); }
+</style>

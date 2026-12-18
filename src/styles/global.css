@@ -1,0 +1,73 @@
+:root {
+  --fondo: #14392f;
+  --crema: #f7efe0;
+  --rojo: #b3202a;
+  --oro: #f0b429;
+  --tinta: #1d2a44;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fondo);
+  color: var(--crema);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2.5rem;
+  padding: 1.5rem;
+}
+
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+
+.boton {
+  font: inherit;
+  font-weight: 700;
+  color: var(--tinta);
+  background: var(--oro);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.7rem 1.4rem;
+  cursor: pointer;
+}
+.boton:hover { background: #f7c94f; }
+
+/* Nevada (componente React) */
+.nevada {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+.copo {
+  position: absolute;
+  top: -10px;
+  background: var(--crema);
+  border-radius: 50%;
+  opacity: 0.9;
+  animation: caer linear infinite;
+}
+@keyframes caer {
+  to { transform: translate(var(--deriva), 105vh); }
+}
+.nevada-control {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 20;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copo { animation-duration: 40s !important; }
+}

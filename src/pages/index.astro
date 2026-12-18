@@ -1,0 +1,27 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Cabecera from "../components/Cabecera.astro";
+import Tarjeta from "../components/Tarjeta.astro";
+import Pie from "../components/Pie.astro";
+import Regalo from "../components/Regalo.jsx";
+import Luces from "../components/Luces.astro";
+
+const deseos = [
+  "Que no te falte salud, ni en este año ni en el siguiente.",
+  "Que los proyectos que emprendas lleguen a buen puerto.",
+  "Que el nuevo año te traiga paz y buenos momentos junto a los tuyos.",
+];
+---
+<Layout titulo="Feliz Navidad">
+  <Cabecera titulo="Feliz Navidad" subtitulo="Con mis mejores deseos" />
+  <Luces cantidad={20} />
+  <main>
+    <Tarjeta
+      destinatario="amigo"
+      remitente="Ivan Pacheco"
+mensaje="Os deseo unas felices fiestas y que el nuevo año llegue cargado de salud, alegría y buenos momentos junto a vuestros seres queridos."    />
+    <Regalo client:load deseos={deseos} />
+  </main>
+
+  <Pie anio={2027} />
+</Layout>
